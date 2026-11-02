@@ -15,7 +15,7 @@ public class Usuario {
 
     public Usuario(String id, String correoElect, String userName, String password) {
         setId(id);
-        setCorreoElect(correoElect);
+        setCorreoElectronico(correoElect);
         setUserName(userName);
         setPassword(password);
     }
@@ -32,11 +32,11 @@ public class Usuario {
         this.id = id;
     }
 
-    public String getCorreoElect() {
+    public String getCorreoElectronico() {
         return correoElect;
     }
 
-    public void setCorreoElect(String correoElect) {
+    public void setCorreoElectronico(String correoElect) {
         if(correoElect == null || correoElect.trim().isEmpty())
         {
             throw new IllegalArgumentException("El correo electronico no puede ser nulo ni vacia.");
