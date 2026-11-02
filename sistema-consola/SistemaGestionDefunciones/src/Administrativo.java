@@ -33,4 +33,3 @@ public class Administrativo extends Persona{
         super.mostrarInformacion();
         System.out.println("Cargo: " + cargo);
     }
-}
