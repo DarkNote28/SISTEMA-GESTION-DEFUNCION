@@ -22,7 +22,7 @@ public class Medico extends Persona{
     {
         if (colegiatura == null || colegiatura.trim().isEmpty())
         {
-            throw new IllegalArgumentException("La colegiatura no puede ser nula ni vacia.");
+            throw new IllegalArgumentException("La colegiatura no puede ser nulo ni vacia.");
         }
         this.colegiatura = colegiatura.trim();
     }
