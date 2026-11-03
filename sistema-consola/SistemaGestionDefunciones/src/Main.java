@@ -3,6 +3,7 @@ public class Main {
     private static ArrayList<Usuario> listUsuarios = new ArrayList<>();
     private static Random random = new Random();
     private static Scanner scanner = new Scanner(System.in);
+    private static int contadorID = 1;
     public static void main(String[] args) {
        
         int opcion;
@@ -69,22 +70,93 @@ public class Main {
     }
     
     public static void registrarUsuario(){
-        try{
-            int numAleatorio = random.nextInt(100);
-            String id = "MC00" + String.format("%03d", numAleatorio);
         
-            String correoElect = verificarString("Ingrese su correo electronico: ");
-        
-            String userName = verificarString("Ingrese nombre de usuario: ");
-        
-            String password = verificarString("Ingrese contraseña: ");
-        
+        try 
+        {
+            String id;
+            boolean existeID;
+
+            do 
+            {
+                id = "MC" + String.format("%05d", contadorID);
+                contadorID++;
+
+                existeID = false;
+
+                for (Usuario u : listUsuarios) 
+                {
+                    if (u.getId().equalsIgnoreCase(id)) 
+                    {
+                        existeID = true;
+                        break;
+                    }
+                }
+
+            } while (existeID);
+
+            String correoElect;
+            boolean correoValido;
+
+            do 
+            {
+                correoElect = verificarString("Ingrese su correo electronico: ");
+
+                correoElect = correoElect.replace("@gmail.com", "") + "@gmail.com";
+
+                correoValido = correoElect.endsWith("@gmail.com");
+
+
+                if (!correoValido) 
+                {
+                    System.out.println("Ingrese un correo electronico valido.");
+                } 
+                else 
+                {
+                    for (Usuario u : listUsuarios) 
+                    {
+                        if (u.getCorreoElectronico().equalsIgnoreCase(correoElect)) {
+                            correoValido = false;
+                            System.out.println("El correo electronico ya se encuentra registrado.");
+                            break;
+                        }
+                    }
+                }
+
+            } while (!correoValido);
+
+            String userName;
+            String password;
+            boolean datosValidos;
+
+            do 
+            {
+                userName = verificarString("Ingrese nombre de usuario: ");
+
+                password = verificarString("Ingrese contraseña: ");
+
+                datosValidos = true;
+
+                for (Usuario u : listUsuarios) 
+                {
+                    if (u.getUserName().equalsIgnoreCase(userName)|| u.getPassword().equals(password)) 
+                    {
+                        datosValidos = false;
+                        break;
+                    }
+                }
+
+            } while (!datosValidos);
+
             Usuario user = new Usuario(id, correoElect, userName, password);
-            
+
             listUsuarios.add(user);
-            
+
             System.out.println("\nSe registro correctamente.");
-          } catch (Exception e) {
+            System.out.println("ID asignado: " + id);
+
+        } 
+        catch (Exception e) 
+        {
             System.out.println("Error: " + e.getMessage());
         }
     }
