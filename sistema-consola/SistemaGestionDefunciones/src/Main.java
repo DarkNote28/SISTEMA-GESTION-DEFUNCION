@@ -17,8 +17,10 @@ public class Main {
                     registrarUsuario();
                     break;
                 case 2:
+                    iniciarSesion();
                     break;
                 case 3:
+                    mostrarUsuarios();
                     break;
                 case 0:
                     System.out.println("\nGracias por usar el sistema.");
@@ -53,7 +55,7 @@ public class Main {
                 validar = true;
             }
             catch(InputMismatchException e){
-                System.out.print(" Error: Solo se debe ingresar números enteros. ");
+                System.out.println(" Error: Solo se debe ingresar números enteros. ");
             }
             finally
             {
@@ -158,6 +160,59 @@ public class Main {
         catch (Exception e) 
         {
             System.out.println("Error: " + e.getMessage());
+            
         }
+    }
+public static void iniciarSesion(){ 
+    if(listUsuarios.isEmpty()){ 
+        System.out.println("No hay usuarios registrados."); 
+        return; 
+    } 
+    
+    try{ 
+        boolean iniciarSesionCorrecta = false; 
+        
+        do{ 
+            String correoElectronico = verificarString("Ingrese su correo electronico: "); 
+            String password = verificarString("Ingrese su contraseña: "); 
+            
+            Usuario usuarioEncontrado = null;
+            
+            for(Usuario u : listUsuarios) { 
+                if(u.getCorreoElectronico().equalsIgnoreCase(correoElectronico)){
+                    usuarioEncontrado = u;
+                    break; 
+                }
+            }
+            
+            if (usuarioEncontrado == null) {
+                System.out.println("El correo electrónico no se encuentra registrado.");
+            } else if (!usuarioEncontrado.getPassword().equals(password)) { 
+                System.out.println("Contraseña incorrecta.");
+            } else {
+                System.out.println("¡Inicio de sesión exitoso! Bienvenido " + usuarioEncontrado.getUserName());
+                iniciarSesionCorrecta = true;
+            }
+            
+        } while(!iniciarSesionCorrecta); 
+        
+    } catch (Exception e) { 
+        System.out.println("Error: " + e.getMessage()); 
+    } 
+}
+
+    public static void mostrarUsuarios()
+    {
+        if(listUsuarios.isEmpty()){
+            System.out.println("No hay usuarios registrados.");
+            return;
+        }
+        System.out.println("\tUSUARIOS REGISTRADOS");
+         System.out.println("===========================================");
+        System.out.printf("%-20s %-15s %n", "ID", "NOMBRE USUARIO");
+        for(Usuario u: listUsuarios){
+            System.out.printf("%-20s %-15s %n",u.getId(), u.getUserName());
+        }
+         System.out.println("===========================================");
     }
 }
