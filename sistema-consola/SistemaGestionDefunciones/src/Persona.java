@@ -1,4 +1,3 @@
-
 public abstract class Persona {
     private String dni;
     private String nombres;
@@ -16,9 +15,9 @@ public abstract class Persona {
     }
    
     public void setDni(String dni) {
-        if (dni == null || dni.trim().isEmpty())
+        if (dni == null || !dni.trim().matches("\\d{8}"))
         {
-            throw new IllegalArgumentException("El codigo no puede ser nulo ni vacio.");
+            throw new IllegalArgumentException("El DNI debe tener 8 digitos.");
         }
         this.dni = dni.trim();
     }
@@ -49,4 +48,10 @@ public abstract class Persona {
         this.apellidos = apellidos.trim();
     }
 
+    public void mostrarInformacion() 
+    {
+        System.out.println("DNI: " + dni);
+        System.out.println("Nombres: " + nombres);
+        System.out.println("Apellidos: " + apellidos);
+    }
 }
