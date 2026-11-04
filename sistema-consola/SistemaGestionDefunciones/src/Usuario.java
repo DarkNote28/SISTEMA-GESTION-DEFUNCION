@@ -1,25 +1,26 @@
 
 public class Usuario {
-    private String correoElect;
+    private String correoElectronico;
     private String password;
     private Medico medico;
 
-    public Usuario(String correoElect, String password) {
+    public Usuario(String correoElect, String password, Medico medico) {
         setCorreoElectronico(correoElect);
         setPassword(password);
+        this.medico = medico;
     }
 
   
     public String getCorreoElectronico() {
-        return correoElect;
+        return correoElectronico;
     }
 
-    public void setCorreoElectronico(String correoElect) {
-        if(correoElect == null || correoElect.trim().isEmpty())
+    public void setCorreoElectronico(String correoElectronico) {
+        if(correoElectronico == null || correoElectronico.trim().isEmpty())
         {
             throw new IllegalArgumentException("El correo electronico no puede ser nulo ni vacia.");
         }
-        this.correoElect = correoElect;
+        this.correoElectronico = correoElectronico;
     }
 
     public String getPassword() {
@@ -32,5 +33,9 @@ public class Usuario {
             throw new IllegalArgumentException("La contraseña no puede ser nulo ni vacia.");
         }
         this.password = password;
+    }
+
+    public Medico getMedico() {
+        return medico;
     }
 }
