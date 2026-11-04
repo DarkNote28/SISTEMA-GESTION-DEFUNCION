@@ -1,37 +1,15 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 
-/**
- *
- * @author USUARIO
- */
 public class Usuario {
-    private String id;
     private String correoElect;
-    private String userName;
     private String password;
+    private Medico medico;
 
-    public Usuario(String id, String correoElect, String userName, String password) {
-        setId(id);
+    public Usuario(String correoElect, String password) {
         setCorreoElectronico(correoElect);
-        setUserName(userName);
         setPassword(password);
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        if(id == null || id.trim().isEmpty())
-        {
-            throw new IllegalArgumentException("El id no puede ser nulo ni vacia.");
-        }
-        this.id = id;
-    }
-
+  
     public String getCorreoElectronico() {
         return correoElect;
     }
@@ -42,18 +20,6 @@ public class Usuario {
             throw new IllegalArgumentException("El correo electronico no puede ser nulo ni vacia.");
         }
         this.correoElect = correoElect;
-    }
-    
-    public String getUserName() {
-        return userName;
-    }
-    
-    public void setUserName(String userName) {
-        if(userName == null || userName.trim().isEmpty())
-        {
-            throw new IllegalArgumentException("El nombre de usuario no puede ser nulo ni vacia.");
-        }
-        this.userName = userName;
     }
 
     public String getPassword() {

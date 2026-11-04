@@ -1,14 +1,12 @@
 
-import java.time.*;
-
 public class Medico extends Persona{
     private String colegiatura;
     private String especialidad;
 
-    public Medico(String codigo, String nombres, String apellidos,LocalDate fechaNacimiento, String telefono,String colegiatura, 
+    public Medico(String dni, String nombres, String apellidos,String colegiatura, 
             String especialidad) 
     {
-        super(codigo, nombres, apellidos, fechaNacimiento, telefono);
+        super(dni, nombres, apellidos);
         setColegiatura(colegiatura);
         setEspecialidad(especialidad);
     }
@@ -39,20 +37,5 @@ public class Medico extends Persona{
             throw new IllegalArgumentException("La especialidad no puede ser nula ni vacia.");
         }
         this.especialidad = especialidad.trim();
-    }
-
-    @Override
-    public String getTipo() 
-    { 
-        return "MEDICO"; 
-    }
-
-    @Override
-    public void mostrarInformacion() 
-    {
-        System.out.println("===== MEDICO =====");
-        super.mostrarInformacion();
-        System.out.println("Colegiatura: " + colegiatura);
-        System.out.println("Especialidad: " + especialidad);
     }
 }
