@@ -1,7 +1,7 @@
 import java.util.*;
 public class Main {
     private static ArrayList<Usuario> listUsuarios = new ArrayList<>();
-    private static Random random = new Random();
+
     private static Scanner scanner = new Scanner(System.in);
     private static int contadorID = 1;
     public static void main(String[] args) {
@@ -67,47 +67,54 @@ public class Main {
     
     public static String verificarString(String mensaje)
     {
-        System.out.print(mensaje);
-        return scanner.nextLine().trim();
+        String texto;
+
+
+        do 
+        {
+            System.out.print(mensaje);
+            texto = scanner.nextLine().trim();
+
+
+            if (texto.isEmpty()) 
+            {
+                System.out.println("Error: El campo no puede estar vacío.");
+            } 
+            else if (texto.contains(" ")) 
+            {
+                System.out.println("Error: No se permiten espacios.");
+            }
+
+
+        } while (texto.isEmpty() || texto.contains(" "));
+
+
+        return texto;
     }
     
     public static void registrarUsuario(){
         
         try 
         {
-            String id;
-            boolean existeID;
 
-            do 
-            {
-                id = "MC" + String.format("%05d", contadorID);
-                contadorID++;
 
-                existeID = false;
+            String id = "MC" + String.format("%05d", contadorID);
 
-                for (Usuario u : listUsuarios) 
-                {
-                    if (u.getId().equalsIgnoreCase(id)) 
-                    {
-                        existeID = true;
-                        break;
-                    }
-                }
-
-            } while (existeID);
 
             String correoElect;
             boolean correoValido;
 
+
             do 
             {
                 correoElect = verificarString("Ingrese su correo electronico: ");
-
-                correoElect = correoElect.replace("@gmail.com", "") + "@gmail.com";
-
-                correoValido = correoElect.endsWith("@gmail.com");
-
-
+                //endsWith. Comprueba si el texto termina exactamente con @gmail.com.
+                //!correoElect.equals. Comprueba que el correo no sea exactamente @gmail.com
+                //indexOf("@") Busca la primera posición donde aparece el carácter @.
+                //lastIndexOf("@")Busca la última posición donde aparece el carácter @.
+                correoValido = correoElect.endsWith("@gmail.com")&& !correoElect.equals("@gmail.com")&& correoElect.indexOf("@") == correoElect.lastIndexOf("@");
+                
+                
                 if (!correoValido) 
                 {
                     System.out.println("Ingrese un correo electronico valido.");
@@ -116,7 +123,8 @@ public class Main {
                 {
                     for (Usuario u : listUsuarios) 
                     {
-                        if (u.getCorreoElectronico().equalsIgnoreCase(correoElect)) {
+                        if (u.getCorreoElectronico().equalsIgnoreCase(correoElect)) 
+                        {
                             correoValido = false;
                             System.out.println("El correo electronico ya se encuentra registrado.");
                             break;
@@ -124,37 +132,49 @@ public class Main {
                     }
                 }
 
+
             } while (!correoValido);
+
 
             String userName;
             String password;
             boolean datosValidos;
 
+
             do 
             {
                 userName = verificarString("Ingrese nombre de usuario: ");
 
+
                 password = verificarString("Ingrese contraseña: ");
+
 
                 datosValidos = true;
 
+
                 for (Usuario u : listUsuarios) 
                 {
-                    if (u.getUserName().equalsIgnoreCase(userName)|| u.getPassword().equals(password)) 
+                    if (u.getUserName().equalsIgnoreCase(userName)) 
                     {
                         datosValidos = false;
+                        System.out.println("Este nombre de usuario ya se encuentra registrado.");
                         break;
                     }
                 }
 
+
             } while (!datosValidos);
+
 
             Usuario user = new Usuario(id, correoElect, userName, password);
 
-            listUsuarios.add(user);
 
+            listUsuarios.add(user);
+            contadorID++;
+            
             System.out.println("\nSe registro correctamente.");
             System.out.println("ID asignado: " + id);
+
 
         } 
         catch (Exception e) 
@@ -163,7 +183,7 @@ public class Main {
             
         }
     }
-public static void iniciarSesion(){ 
+    public static void iniciarSesion(){ 
     if(listUsuarios.isEmpty()){ 
         System.out.println("No hay usuarios registrados."); 
         return; 
