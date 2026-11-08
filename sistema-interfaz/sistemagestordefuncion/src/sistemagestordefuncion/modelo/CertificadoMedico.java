@@ -1,4 +1,4 @@
-
+    
 package sistemagestordefuncion.modelo;
 
 import java.time.LocalDate;

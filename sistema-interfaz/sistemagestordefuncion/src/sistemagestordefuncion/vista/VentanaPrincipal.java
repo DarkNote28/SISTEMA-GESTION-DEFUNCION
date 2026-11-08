@@ -76,7 +76,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
-        // TODO add your handling code here:
+     // TODO add your handling code here:
         VentanaLogin ventanaLogin = new VentanaLogin();
     
         ventanaLogin.setVisible(true);
@@ -86,7 +86,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
 
     private void btnRegistrarUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarUsuarioActionPerformed
-        // TODO add your handling code here:
+       // TODO add your handling code here:
         VentanaRegistro ventanaRegistro = new VentanaRegistro();
     
         ventanaRegistro.setVisible(true);
