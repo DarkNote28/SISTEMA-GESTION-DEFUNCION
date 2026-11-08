@@ -10,9 +10,51 @@ public class VentanaRegistro extends javax.swing.JFrame {
      */
     public VentanaRegistro() {
         initComponents();
+        agregarPlaceholder(textDNI, "8 digitos");
+        agregarPlaceholder(txtColegiatura, " 6 digitos");
         btnRegistrar.addActionListener(e -> registrarMedico());
         setLocationRelativeTo(null);
     }
+    
+   
+private void agregarPlaceholder(
+        javax.swing.JTextField campo, String texto) {
+
+    campo.setText("");
+
+    campo.setForeground(java.awt.Color.GRAY);
+    campo.setText(texto);
+
+    campo.addFocusListener(
+        new java.awt.event.FocusAdapter() {
+
+            @Override
+            public void focusGained(
+                    java.awt.event.FocusEvent evt) {
+
+                if (campo.getText().equals(texto)) {
+                    campo.setText("");
+                    campo.setForeground(
+                            java.awt.Color.BLACK);
+                }
+            }
+
+            @Override
+            public void focusLost(
+                    java.awt.event.FocusEvent evt) {
+
+                if (campo.getText().isEmpty()) {
+                    campo.setForeground(
+                            java.awt.Color.GRAY);
+                    campo.setText(texto);
+                }
+            }
+        }
+    );
+}
+
+
+
     
     @SuppressWarnings("unchecked")
     private void registrarMedico() {
