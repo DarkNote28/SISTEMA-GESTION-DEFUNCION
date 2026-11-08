@@ -98,6 +98,15 @@ public class VentanaLogin extends javax.swing.JFrame {
 
     private void btnIniciarUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarUsuarioActionPerformed
         // TODO add your handling code here:
+        this.getContentPane().removeAll(); 
+
+        
+        PanelInicioSesionUsuario SesionUsuario = new PanelInicioSesionUsuario();
+        this.add(SesionUsuario); 
+
+        
+        this.revalidate();
+        this.repaint();
     }//GEN-LAST:event_btnIniciarUsuarioActionPerformed
 
     /**
