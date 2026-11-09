@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package sistemagestordefuncion.vista;
 
 /**
@@ -9,7 +5,7 @@ package sistemagestordefuncion.vista;
  * @author USUARIO
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
     /**
@@ -76,24 +72,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
-     // TODO add your handling code here:
+        // TODO add your handling code here:
         VentanaLogin ventanaLogin = new VentanaLogin();
-    
+
         ventanaLogin.setVisible(true);
         ventanaLogin.setLocationRelativeTo(null);
-    
-        this.dispose(); 
+
+        this.dispose();
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
 
     private void btnRegistrarUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarUsuarioActionPerformed
-       // TODO add your handling code here:
+        // TODO add your handling code here:
         VentanaRegistro ventanaRegistro = new VentanaRegistro();
-    
+
         ventanaRegistro.setVisible(true);
         ventanaRegistro.setLocationRelativeTo(null);
-    
-    
-        this.dispose(); 
+
+        this.dispose();
     }//GEN-LAST:event_btnRegistrarUsuarioActionPerformed
 
     /**

@@ -1,10 +1,10 @@
-
 package sistemagestordefuncion.modelo;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class Fallecido extends Persona {
+
     private LocalDate fechaNacimiento;
     private LocalDate fechaFallecimiento;
     private LocalTime horaDeceso;
@@ -15,30 +15,27 @@ public class Fallecido extends Persona {
         setFechaFallecimiento(fechaFallecimiento);
         setHoraDeceso(horaDeceso);
     }
-    
+
     public LocalDate getFechaNacimiento() {
         return fechaNacimiento;
     }
 
     public void setFechaNacimiento(LocalDate fechaNacimiento) {
-        if (fechaNacimiento == null || fechaNacimiento.isAfter(LocalDate.now()))
-        {
+        if (fechaNacimiento == null || fechaNacimiento.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de nacimiento no es valida.");
         }
         this.fechaNacimiento = fechaNacimiento;
     }
-    
+
     public LocalDate getFechaFallecimiento() {
         return fechaFallecimiento;
     }
 
     public void setFechaFallecimiento(LocalDate fechaFallecimiento) {
-        if (fechaFallecimiento == null || fechaFallecimiento.isAfter(LocalDate.now()))
-        {
+        if (fechaFallecimiento == null || fechaFallecimiento.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de fallecimiento no es valida.");
         }
-        if (fechaNacimiento != null && fechaFallecimiento.isBefore(fechaNacimiento))
-        {
+        if (fechaNacimiento != null && fechaFallecimiento.isBefore(fechaNacimiento)) {
             throw new IllegalArgumentException("La fecha de fallecimiento no puede ser anterior al nacimiento.");
         }
         this.fechaFallecimiento = fechaFallecimiento;
@@ -49,8 +46,7 @@ public class Fallecido extends Persona {
     }
 
     public void setHoraDeceso(LocalTime horaDeceso) {
-        if (horaDeceso == null)
-        {
+        if (horaDeceso == null) {
             throw new IllegalArgumentException("La hora del deceso no puede ser nula.");
         }
         this.horaDeceso = horaDeceso;

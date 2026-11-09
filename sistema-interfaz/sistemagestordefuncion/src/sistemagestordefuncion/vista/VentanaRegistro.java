@@ -1,9 +1,8 @@
-
 package sistemagestordefuncion.vista;
 
 public class VentanaRegistro extends javax.swing.JFrame {
-    
-   private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaRegistro.class.getName());
+
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaRegistro.class.getName());
 
     /**
      * Creates new form VentanaRegistrar
@@ -13,20 +12,33 @@ public class VentanaRegistro extends javax.swing.JFrame {
         agregarPlaceholder(textDNI, "8 digitos");
         agregarPlaceholder(txtColegiatura, " 6 digitos");
         btnRegistrar.addActionListener(e -> registrarMedico());
+        // Botón de navegación añadido fuera del código generado por NetBeans.
+        javax.swing.JButton volver = new javax.swing.JButton("Volver al menú principal");
+        volver.addActionListener(e -> {
+            new VentanaPrincipal().setVisible(true);
+            dispose();
+        });
+        javax.swing.JPanel contenidoOriginal = new javax.swing.JPanel(new java.awt.BorderLayout());
+        java.awt.Container original = getContentPane();
+        setContentPane(contenidoOriginal);
+        contenidoOriginal.add(original, java.awt.BorderLayout.CENTER);
+        javax.swing.JPanel pie = new javax.swing.JPanel();
+        pie.add(volver);
+        contenidoOriginal.add(pie, java.awt.BorderLayout.SOUTH);
+        pack();
         setLocationRelativeTo(null);
     }
-    
-   
-private void agregarPlaceholder(
-        javax.swing.JTextField campo, String texto) {
 
-    campo.setText("");
+    private void agregarPlaceholder(
+            javax.swing.JTextField campo, String texto) {
 
-    campo.setForeground(java.awt.Color.GRAY);
-    campo.setText(texto);
+        campo.setText("");
 
-    campo.addFocusListener(
-        new java.awt.event.FocusAdapter() {
+        campo.setForeground(java.awt.Color.GRAY);
+        campo.setText(texto);
+
+        campo.addFocusListener(
+                new java.awt.event.FocusAdapter() {
 
             @Override
             public void focusGained(
@@ -50,29 +62,26 @@ private void agregarPlaceholder(
                 }
             }
         }
-    );
-}
+        );
+    }
 
-
-
-    
     @SuppressWarnings("unchecked")
     private void registrarMedico() {
         try {
             sistemagestordefuncion.controlador.GestorDefuncion.getInstancia().registrar(
-                txtCorreoElectronico.getText(), new String(passRegistrar.getPassword()), textDNI.getText(),
-                txtNombres.getText(), txtApellidos.getText(), txtColegiatura.getText(), cmbEspecialidad.getSelectedItem().toString());
+                    txtCorreoElectronico.getText(), new String(passRegistrar.getPassword()), textDNI.getText(),
+                    txtNombres.getText(), txtApellidos.getText(), txtColegiatura.getText(), cmbEspecialidad.getSelectedItem().toString());
             javax.swing.JOptionPane.showMessageDialog(this, "Médico registrado correctamente.");
             new VentanaLogin().setVisible(true);
             dispose();
         } catch (IllegalArgumentException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this,ex.getMessage(),"Validación",javax.swing.JOptionPane.WARNING_MESSAGE);
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "Validación", javax.swing.JOptionPane.WARNING_MESSAGE);
         }
     }
 
-     private void passRegistrarActionPerformed(java.awt.event.ActionEvent evt) {                                              
+    private void passRegistrarActionPerformed(java.awt.event.ActionEvent evt) {
         // TODO add your handling code here:
-    }                                               
+    }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -226,11 +235,10 @@ private void agregarPlaceholder(
     }// </editor-fold>//GEN-END:initComponents
 
     private void cmbEspecialidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbEspecialidadActionPerformed
-       
-        
+
+
     }//GEN-LAST:event_cmbEspecialidadActionPerformed
 
-    
     /**
      * @param args the command line arguments
      */
@@ -276,7 +284,5 @@ private void agregarPlaceholder(
     private javax.swing.JTextField txtCorreoElectronico;
     private javax.swing.JTextField txtNombres;
     // End of variables declaration//GEN-END:variables
-
-
 
 }

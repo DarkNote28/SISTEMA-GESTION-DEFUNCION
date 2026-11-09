@@ -7,9 +7,8 @@ import sistemagestordefuncion.vista.VentanaPrincipal;
 
 public class Main {
 
-
     public static void main(String[] args) {
-       try {
+        try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception ex) {
             // Si falla, se usa el aspecto por defecto de Swing.
@@ -20,5 +19,5 @@ public class Main {
             new VentanaPrincipal().setVisible(true);
         });
     }
-    
+
 }

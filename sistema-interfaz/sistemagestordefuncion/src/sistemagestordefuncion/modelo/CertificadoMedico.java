@@ -1,9 +1,9 @@
-    
 package sistemagestordefuncion.modelo;
 
 import java.time.LocalDate;
 
 public class CertificadoMedico {
+
     private int idCertificado;
     private LocalDate fechaEmision;
     private String causaMuerte;
@@ -23,8 +23,7 @@ public class CertificadoMedico {
     }
 
     public void setCausaMuerte(String causaMuerte) {
-        if (causaMuerte == null || causaMuerte.trim().isEmpty())
-        {
+        if (causaMuerte == null || causaMuerte.trim().isEmpty()) {
             throw new IllegalArgumentException("La causa de muerte no puede ser nula ni vacia.");
         }
         this.causaMuerte = causaMuerte.trim();
@@ -35,8 +34,7 @@ public class CertificadoMedico {
     }
 
     public void setFallecido(Fallecido fallecido) {
-        if (fallecido == null)
-        {
+        if (fallecido == null) {
             throw new IllegalArgumentException("El fallecido no puede ser nulo.");
         }
         this.fallecido = fallecido;
@@ -47,8 +45,7 @@ public class CertificadoMedico {
     }
 
     public void setFechaEmision(LocalDate fechaEmision) {
-        if (fechaEmision == null)
-        {
+        if (fechaEmision == null) {
             throw new IllegalArgumentException("La fecha de emision no puede ser nula.");
         }
         this.fechaEmision = fechaEmision;
@@ -59,8 +56,7 @@ public class CertificadoMedico {
     }
 
     public void setIdCertificado(int idCertificado) {
-        if (idCertificado <= 0)
-        {
+        if (idCertificado <= 0) {
             throw new IllegalArgumentException("El id del certificado debe ser mayor que cero.");
         }
         this.idCertificado = idCertificado;
@@ -71,8 +67,7 @@ public class CertificadoMedico {
     }
 
     public void setMedico(Medico medico) {
-        if (medico == null)
-        {
+        if (medico == null) {
             throw new IllegalArgumentException("El medico no puede ser nulo.");
         }
         this.medico = medico;
