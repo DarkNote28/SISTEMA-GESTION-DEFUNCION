@@ -1,8 +1,8 @@
 package sistemagestordefuncion.vista;
 
-//Importacion de paquete
-import java.awt.*; // -> paquete de Java que contiene todas las clases para crear interfaces gráficas de usuario (GUI) y dibujar gráficos e imágenes.
-import java.time.*; // -> 
+//Importacion de paquetes
+import java.awt.*;
+import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import javax.swing.*;
