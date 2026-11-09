@@ -68,14 +68,37 @@ public class VentanaRegistro extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     private void registrarMedico() {
         try {
-            sistemagestordefuncion.controlador.GestorDefuncion.getInstancia().registrar(
-                    txtCorreoElectronico.getText(), new String(passRegistrar.getPassword()), textDNI.getText(),
-                    txtNombres.getText(), txtApellidos.getText(), txtColegiatura.getText(), cmbEspecialidad.getSelectedItem().toString());
-            javax.swing.JOptionPane.showMessageDialog(this, "Médico registrado correctamente.");
-            new VentanaLogin().setVisible(true);
-            dispose();
+            // Registrar los datos del médico.
+            sistemagestordefuncion.controlador.GestorDefuncion
+                    .getInstancia().registrar(
+                            txtCorreoElectronico.getText(),
+                            new String(passRegistrar.getPassword()),
+                            textDNI.getText(),
+                            txtNombres.getText(),
+                            txtApellidos.getText(),
+                            txtColegiatura.getText(),
+                            cmbEspecialidad.getSelectedItem().toString()
+                    );
+
+            // Mostrar mensaje de registro exitoso.
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Usuario registrado correctamente.",
+                    "Registro exitoso",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE
+            );
+
+            // Permanecer en esta ventana.
+            // El usuario decide cuándo volver al menú.
         } catch (IllegalArgumentException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "Validación", javax.swing.JOptionPane.WARNING_MESSAGE);
+
+            // Mostrar aviso si los datos no son válidos.
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    ex.getMessage(),
+                    "Validación",
+                    javax.swing.JOptionPane.WARNING_MESSAGE
+            );
         }
     }
 
