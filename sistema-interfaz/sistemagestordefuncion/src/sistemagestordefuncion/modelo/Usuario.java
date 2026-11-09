@@ -1,8 +1,7 @@
-
 package sistemagestordefuncion.modelo;
 
-
 public class Usuario {
+
     private String correoElectronico;
     private String password;
     private Medico medico;
@@ -13,14 +12,12 @@ public class Usuario {
         this.medico = medico;
     }
 
-  
     public String getCorreoElectronico() {
         return correoElectronico;
     }
 
     public void setCorreoElectronico(String correoElectronico) {
-        if(correoElectronico == null || correoElectronico.trim().isEmpty())
-        {
+        if (correoElectronico == null || correoElectronico.trim().isEmpty()) {
             throw new IllegalArgumentException("El correo electronico no puede ser nulo ni vacia.");
         }
         this.correoElectronico = correoElectronico;
@@ -31,8 +28,7 @@ public class Usuario {
     }
 
     public void setPassword(String password) {
-        if(password == null || password.trim().isEmpty())
-        {
+        if (password == null || password.trim().isEmpty()) {
             throw new IllegalArgumentException("La contraseña no puede ser nulo ni vacia.");
         }
         this.password = password;
