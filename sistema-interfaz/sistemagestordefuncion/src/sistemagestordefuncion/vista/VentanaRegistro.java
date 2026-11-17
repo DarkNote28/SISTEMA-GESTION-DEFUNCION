@@ -1,30 +1,44 @@
 package sistemagestordefuncion.vista;
 
+import sistemagestordefuncion.controlador.GestorDefuncion;
+
 public class VentanaRegistro extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaRegistro.class.getName());
+    private final GestorDefuncion gestor;
 
-    /**
-     * Creates new form VentanaRegistrar
-     */
-    public VentanaRegistro() {
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaRegistro.class.getName());
+    
+    public VentanaRegistro(GestorDefuncion gestor) {
+        this.gestor = gestor;
+
         initComponents();
+
         agregarPlaceholder(textDNI, "8 digitos");
-        agregarPlaceholder(txtColegiatura, " 6 digitos");
+        agregarPlaceholder(txtColegiatura, "6 digitos");
+
         btnRegistrar.addActionListener(e -> registrarMedico());
-        // Botón de navegación añadido fuera del código generado por NetBeans.
+
         javax.swing.JButton volver = new javax.swing.JButton("Volver al menú principal");
+
         volver.addActionListener(e -> {
-            new VentanaPrincipal().setVisible(true);
+            new VentanaPrincipal(gestor).setVisible(true);
             dispose();
         });
-        javax.swing.JPanel contenidoOriginal = new javax.swing.JPanel(new java.awt.BorderLayout());
+
+        javax.swing.JPanel contenidoOriginal =
+                new javax.swing.JPanel(new java.awt.BorderLayout());
+
         java.awt.Container original = getContentPane();
+
         setContentPane(contenidoOriginal);
+
         contenidoOriginal.add(original, java.awt.BorderLayout.CENTER);
+
         javax.swing.JPanel pie = new javax.swing.JPanel();
         pie.add(volver);
+
         contenidoOriginal.add(pie, java.awt.BorderLayout.SOUTH);
+
         pack();
         setLocationRelativeTo(null);
     }
@@ -69,8 +83,7 @@ public class VentanaRegistro extends javax.swing.JFrame {
     private void registrarMedico() {
         try {
             // Registrar los datos del médico.
-            sistemagestordefuncion.controlador.GestorDefuncion
-                    .getInstancia().registrar(
+            gestor.registrar(
                             txtCorreoElectronico.getText(),
                             new String(passRegistrar.getPassword()),
                             textDNI.getText(),
@@ -262,30 +275,6 @@ public class VentanaRegistro extends javax.swing.JFrame {
 
     }//GEN-LAST:event_cmbEspecialidadActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaRegistro().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnRegistrar;
