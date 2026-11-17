@@ -16,7 +16,7 @@ public class Main {
         // Todo el código de Swing debe ejecutarse en el hilo de eventos (EDT).
         SwingUtilities.invokeLater(() -> {
             GestorDefuncion gestor = new GestorDefuncion();
-            new VentanaPrincipal().setVisible(true);
+            new VentanaPrincipal(gestor).setVisible(true);
         });
     }
 

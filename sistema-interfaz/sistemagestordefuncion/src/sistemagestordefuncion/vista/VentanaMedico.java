@@ -15,35 +15,60 @@ import sistemagestordefuncion.controlador.GestorDefuncion;
 public class VentanaMedico extends JFrame {
 
     private final Medico medico;
-    private final CertificadoRepositorio repo = GestorDefuncion.getInstancia().getCertificados();
+    private final GestorDefuncion gestor;
+    private final CertificadoRepositorio repo;
     private final Color azul = new Color(24, 65, 110);
     private final DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    public VentanaMedico(Medico medico) {
+    public VentanaMedico(Medico medico, GestorDefuncion gestor) {
+
         this.medico = medico;
+        this.gestor = gestor;
+        this.repo = gestor.getCertificados();
+
         setTitle("Gestión de defunciones - Panel del médico");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(700, 480);
         setLocationRelativeTo(null);
+
         JPanel raiz = new JPanel(new BorderLayout(14, 14));
         raiz.setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
         raiz.setBackground(new Color(246, 249, 253));
+
         setContentPane(raiz);
-        JLabel titulo = new JLabel("GESTIÓN DE DEFUNCIONES", SwingConstants.CENTER);
+
+        JLabel titulo = new JLabel(
+                "GESTIÓN DE DEFUNCIONES",
+                SwingConstants.CENTER
+        );
+
         titulo.setFont(new Font("SansSerif", Font.BOLD, 23));
         titulo.setForeground(azul);
+
         raiz.add(titulo, BorderLayout.NORTH);
+
         JPanel centro = new JPanel(new GridLayout(5, 1, 12, 12));
         centro.setOpaque(false);
-        centro.add(new JLabel("Dr(a). " + medico.getNombres() + " " + medico.getApellidos()
-                + "  |  " + medico.getEspecialidad(), SwingConstants.CENTER));
+
+        centro.add(new JLabel(
+                "Dr(a). " + medico.getNombres() + " "
+                + medico.getApellidos() + "  |  "
+                + medico.getEspecialidad(),
+                SwingConstants.CENTER
+        ));
+
         boton(centro, "Emitir certificado de defunción", () -> emitir());
-        boton(centro, "Mis certificados / Buscar certificado", () -> consultarCertificados());
+
+        boton(centro, "Mis certificados / Buscar certificado",
+                () -> consultarCertificados());
+
         boton(centro, "Mi perfil médico", () -> mostrarPerfil());
+
         boton(centro, "Cerrar sesión", () -> {
-            new VentanaPrincipal().setVisible(true);
+            new VentanaPrincipal(gestor).setVisible(true);
             dispose();
         });
+
         raiz.add(centro, BorderLayout.CENTER);
     }
 

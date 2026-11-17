@@ -1,12 +1,17 @@
 package sistemagestordefuncion.vista;
 
+import sistemagestordefuncion.controlador.GestorDefuncion;
+
 public class VentanaLogin extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaLogin.class.getName());
+    private final GestorDefuncion gestor;
 
-    public VentanaLogin() {
+    public VentanaLogin(GestorDefuncion gestor) {
+        this.gestor = gestor;
         initComponents();
+        setLocationRelativeTo(null);
     }
+
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -91,57 +96,43 @@ public class VentanaLogin extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnIniciarUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarUsuarioActionPerformed
-        sistemagestordefuncion.modelo.Usuario usuario = sistemagestordefuncion.controlador.GestorDefuncion.getInstancia().autenticar(txtCorreoElectronico.getText(), new String(passIniciarSesion.getPassword()));
-        if (usuario == null) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Correo o contraseña incorrectos.");
+        String correo = txtCorreoElectronico.getText().trim();
+
+        String contraseña = new String(
+                passIniciarSesion.getPassword()
+        );
+
+        if (correo.isEmpty() || contraseña.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Complete todos los campos."
+            );
             return;
         }
-        new VentanaMedico(usuario.getMedico()).setVisible(true);
-        dispose();
+
+        sistemagestordefuncion.modelo.Usuario usuario =
+                gestor.autenticar(correo, contraseña);
+
+        if (usuario == null) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Correo o contraseña incorrectos."
+            );
+            return;
+        }
+
+        new VentanaMedico(usuario.getMedico(), gestor).setVisible(true);
+
+        this.dispose();
     }//GEN-LAST:event_btnIniciarUsuarioActionPerformed
 
     private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
         // TODO add your handling code here:
-        VentanaPrincipal ventanaPrincipal = new VentanaPrincipal();
-
-        ventanaPrincipal.setVisible(true);
-        ventanaPrincipal.setLocationRelativeTo(null);
+        new VentanaPrincipal(gestor).setVisible(true);
 
         this.dispose();
     }//GEN-LAST:event_btnVolverActionPerformed
 
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (Exception ex) {
-            java.util.logging.Logger.getLogger(VentanaLogin.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-
-        java.awt.EventQueue.invokeLater(() -> {
-            new VentanaLogin().setVisible(true);
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnIniciarUsuario;

@@ -1,16 +1,18 @@
 package sistemagestordefuncion.controlador;
 
 import java.util.*;
-import sistemagestordefuncion.modelo.*;
+import sistemagestordefuncion.modelo.Usuario;
+import sistemagestordefuncion.modelo.Medico;
+import sistemagestordefuncion.modelo.CertificadoRepositorio;
 
 public class GestorDefuncion {
 
-    private static final GestorDefuncion INSTANCIA = new GestorDefuncion();
-    private final ArrayList<Usuario> usuarios = new ArrayList<>();
-    private final CertificadoRepositorio certificados = new CertificadoRepositorio();
+    private final ArrayList<Usuario> usuarios;
+    private final CertificadoRepositorio certificados;
 
-    public static GestorDefuncion getInstancia() {
-        return INSTANCIA;
+    public GestorDefuncion() {
+        usuarios = new ArrayList<>();
+        certificados = new CertificadoRepositorio();
     }
 
     public CertificadoRepositorio getCertificados() {

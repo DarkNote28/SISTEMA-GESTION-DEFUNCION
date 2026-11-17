@@ -1,17 +1,20 @@
 package sistemagestordefuncion.vista;
 
+import sistemagestordefuncion.controlador.GestorDefuncion;
+import sistemagestordefuncion.vista.VentanaLogin;
+import sistemagestordefuncion.vista.VentanaRegistro;
 /**
  *
  * @author USUARIO
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
-
+    private final GestorDefuncion gestor;
     /**
      * Creates new form VentanaPrincipal
      */
-    public VentanaPrincipal() {
+    public VentanaPrincipal(GestorDefuncion gestor) {
+        this.gestor = gestor;
         initComponents();
     }
 
@@ -73,48 +76,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
         // TODO add your handling code here:
-        VentanaLogin ventanaLogin = new VentanaLogin();
-
-        ventanaLogin.setVisible(true);
-        ventanaLogin.setLocationRelativeTo(null);
-
+        new VentanaLogin(gestor).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
 
     private void btnRegistrarUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarUsuarioActionPerformed
         // TODO add your handling code here:
-        VentanaRegistro ventanaRegistro = new VentanaRegistro();
-
-        ventanaRegistro.setVisible(true);
-        ventanaRegistro.setLocationRelativeTo(null);
-
+        new VentanaRegistro(gestor).setVisible(true);
         this.dispose();
+
     }//GEN-LAST:event_btnRegistrarUsuarioActionPerformed
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnIniciarSesion;
