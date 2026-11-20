@@ -24,7 +24,7 @@ public class CertificadoMedico {
 
     public void setCausaMuerte(String causaMuerte) {
         if (causaMuerte == null || causaMuerte.trim().isEmpty()) {
-            throw new IllegalArgumentException("La causa de muerte no puede ser nula ni vacia.");
+            throw new IllegalArgumentException("La causa de muerte no puede ser nula ni vacía.");
         }
         this.causaMuerte = causaMuerte.trim();
     }
@@ -46,7 +46,7 @@ public class CertificadoMedico {
 
     public void setFechaEmision(LocalDate fechaEmision) {
         if (fechaEmision == null) {
-            throw new IllegalArgumentException("La fecha de emision no puede ser nula.");
+            throw new IllegalArgumentException("La fecha de emisión no puede ser nula.");
         }
         this.fechaEmision = fechaEmision;
     }
@@ -68,7 +68,7 @@ public class CertificadoMedico {
 
     public void setMedico(Medico medico) {
         if (medico == null) {
-            throw new IllegalArgumentException("El medico no puede ser nulo.");
+            throw new IllegalArgumentException("El médico no puede ser nulo.");
         }
         this.medico = medico;
     }

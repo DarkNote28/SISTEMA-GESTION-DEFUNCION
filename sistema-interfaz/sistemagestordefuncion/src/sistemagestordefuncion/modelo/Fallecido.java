@@ -22,7 +22,7 @@ public class Fallecido extends Persona {
 
     public void setFechaNacimiento(LocalDate fechaNacimiento) {
         if (fechaNacimiento == null || fechaNacimiento.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("La fecha de nacimiento no es valida.");
+            throw new IllegalArgumentException("Ingrese una fecha de nacimiento válida (no futura).");
         }
         this.fechaNacimiento = fechaNacimiento;
     }
@@ -33,7 +33,7 @@ public class Fallecido extends Persona {
 
     public void setFechaFallecimiento(LocalDate fechaFallecimiento) {
         if (fechaFallecimiento == null || fechaFallecimiento.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("La fecha de fallecimiento no es valida.");
+            throw new IllegalArgumentException("Ingrese una fecha de fallecimiento válida (no futura).");
         }
         if (fechaNacimiento != null && fechaFallecimiento.isBefore(fechaNacimiento)) {
             throw new IllegalArgumentException("La fecha de fallecimiento no puede ser anterior al nacimiento.");
@@ -47,7 +47,7 @@ public class Fallecido extends Persona {
 
     public void setHoraDeceso(LocalTime horaDeceso) {
         if (horaDeceso == null) {
-            throw new IllegalArgumentException("La hora del deceso no puede ser nula.");
+            throw new IllegalArgumentException("Ingrese la hora del deceso.");
         }
         this.horaDeceso = horaDeceso;
     }

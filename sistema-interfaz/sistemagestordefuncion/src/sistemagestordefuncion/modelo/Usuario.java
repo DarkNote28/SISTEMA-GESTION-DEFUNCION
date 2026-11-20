@@ -2,6 +2,8 @@ package sistemagestordefuncion.modelo;
 
 public class Usuario {
 
+    private static final String PATRON_CORREO = "^[^@ ]+@[^@ ]+\\.[^@ ]+$";
+
     private String correoElectronico;
     private String password;
     private Medico medico;
@@ -9,7 +11,7 @@ public class Usuario {
     public Usuario(String correoElect, String password, Medico medico) {
         setCorreoElectronico(correoElect);
         setPassword(password);
-        this.medico = medico;
+        setMedico(medico);
     }
 
     public String getCorreoElectronico() {
@@ -17,10 +19,10 @@ public class Usuario {
     }
 
     public void setCorreoElectronico(String correoElectronico) {
-        if (correoElectronico == null || correoElectronico.trim().isEmpty()) {
-            throw new IllegalArgumentException("El correo electronico no puede ser nulo ni vacia.");
+        if (correoElectronico == null || !correoElectronico.trim().matches(PATRON_CORREO)) {
+            throw new IllegalArgumentException("Ingrese un correo válido.");
         }
-        this.correoElectronico = correoElectronico;
+        this.correoElectronico = correoElectronico.trim();
     }
 
     public String getPassword() {
@@ -29,7 +31,7 @@ public class Usuario {
 
     public void setPassword(String password) {
         if (password == null || password.trim().isEmpty()) {
-            throw new IllegalArgumentException("La contraseña no puede ser nulo ni vacia.");
+            throw new IllegalArgumentException("Ingrese una contraseña.");
         }
         this.password = password;
     }
@@ -37,4 +39,12 @@ public class Usuario {
     public Medico getMedico() {
         return medico;
     }
+
+    private void setMedico(Medico medico) {
+        if (medico == null) {
+            throw new IllegalArgumentException("El usuario debe tener un médico asociado.");
+        }
+        this.medico = medico;
+    }
 }
+

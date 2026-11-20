@@ -17,6 +17,9 @@ public class CertificadoRepositorio {
 
     public void agregar(CertificadoMedico c) {
         certificados.add(c);
+        if (c.getIdCertificado() >= siguienteId) {
+            siguienteId = c.getIdCertificado() + 1;
+        }
     }
 
     public boolean existePorDni(String dni) {

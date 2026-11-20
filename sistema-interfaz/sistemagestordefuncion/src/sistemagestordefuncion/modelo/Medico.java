@@ -17,7 +17,7 @@ public class Medico extends Persona {
 
     public void setColegiatura(String colegiatura) {
         if (colegiatura == null || !colegiatura.trim().matches("\\d{6}")) {
-            throw new IllegalArgumentException("La colegiatura debe tener 6 digitos.");
+            throw new IllegalArgumentException("La colegiatura debe tener 6 dígitos.");
         }
         this.colegiatura = colegiatura.trim();
     }
@@ -28,7 +28,7 @@ public class Medico extends Persona {
 
     public void setEspecialidad(String especialidad) {
         if (especialidad == null || especialidad.trim().isEmpty()) {
-            throw new IllegalArgumentException("La especialidad no puede ser nula ni vacia.");
+            throw new IllegalArgumentException("Seleccione una especialidad.");
         }
         this.especialidad = especialidad.trim();
     }

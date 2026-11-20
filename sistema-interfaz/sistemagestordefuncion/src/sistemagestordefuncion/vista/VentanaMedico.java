@@ -1,6 +1,5 @@
 package sistemagestordefuncion.vista;
 
-//Importacion de paquetes
 import java.awt.*;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
@@ -16,7 +15,6 @@ public class VentanaMedico extends JFrame {
 
     private final Medico medico;
     private final GestorDefuncion gestor;
-    private final CertificadoRepositorio repo;
     private final Color azul = new Color(24, 65, 110);
     private final DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -24,7 +22,6 @@ public class VentanaMedico extends JFrame {
 
         this.medico = medico;
         this.gestor = gestor;
-        this.repo = gestor.getCertificados();
 
         setTitle("Gestión de defunciones - Panel del médico");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -47,7 +44,7 @@ public class VentanaMedico extends JFrame {
 
         raiz.add(titulo, BorderLayout.NORTH);
 
-        JPanel centro = new JPanel(new GridLayout(5, 1, 12, 12));
+        JPanel centro = new JPanel(new GridLayout(6, 1, 12, 12));
         centro.setOpaque(false);
 
         centro.add(new JLabel(
@@ -62,6 +59,7 @@ public class VentanaMedico extends JFrame {
         boton(centro, "Mis certificados / Buscar certificado",
                 () -> consultarCertificados());
 
+        boton(centro, "Buscar certificado por DNI", () -> buscarPorDni());
         boton(centro, "Mi perfil médico", () -> mostrarPerfil());
 
         boton(centro, "Cerrar sesión", () -> {
@@ -87,7 +85,6 @@ public class VentanaMedico extends JFrame {
         return texto;
     }
 
-    // Primera etapa: datos del fallecido. No se guarda nada todavía.
     private void emitir() {
         JPanel datos = new JPanel(new GridLayout(0, 2, 9, 10));
         JTextField dni = campo(datos, "DNI del fallecido:");
@@ -121,29 +118,13 @@ public class VentanaMedico extends JFrame {
                 return;
             }
             try {
-                String numeroDni = dni.getText().trim();
-                if (!numeroDni.matches("\\d{8}")) {
-                    throw new IllegalArgumentException("El DNI debe tener 8 dígitos.");
-                }
-                if (repo.existePorDni(numeroDni)) {
-                    throw new IllegalArgumentException("Ya existe un certificado para ese DNI.");
-                }
                 LocalDate fechaNacimiento = convertirFecha(nacimiento);
                 LocalDate fechaFallecimiento = convertirFecha(fallecimiento);
-                if (fechaFallecimiento.isBefore(fechaNacimiento)) {
-                    throw new IllegalArgumentException("La fecha de fallecimiento no puede ser anterior al nacimiento.");
-                }
-                if (fechaFallecimiento.isAfter(LocalDate.now())) {
-                    throw new IllegalArgumentException("La fecha de fallecimiento no puede ser futura.");
-                }
                 LocalTime horaDeceso;
                 try {
                     horaDeceso = LocalTime.parse(hora.getText().trim());
                 } catch (Exception ex) {
                     throw new IllegalArgumentException("Ingrese la hora con formato HH:mm, por ejemplo 14:30.");
-                }
-                if (fechaFallecimiento.equals(LocalDate.now()) && horaDeceso.isAfter(LocalTime.now())) {
-                    throw new IllegalArgumentException("La hora de deceso no puede ser futura.");
                 }
                 String causaElegida = (String) causa.getSelectedItem();
                 if (causa.getSelectedIndex() == 0) {
@@ -155,14 +136,15 @@ public class VentanaMedico extends JFrame {
                         throw new IllegalArgumentException("Especifique la causa de muerte.");
                     }
                 }
-                Fallecido fallecido = new Fallecido(numeroDni, nombres.getText(),
+               
+                Fallecido fallecido = gestor.crearFallecido(dni.getText(), nombres.getText(),
                         apellidos.getText(), fechaNacimiento, fechaFallecimiento, horaDeceso);
-                // Segunda etapa: revisar los datos y confirmar la emisión.
+               
                 if (confirmarCertificado(fallecido, causaElegida)) {
                     return;
                 }
-                // Si regresa de la segunda etapa, se conservan los datos ingresados.
-            } catch (Exception ex) {
+                
+            } catch (IllegalArgumentException ex) {
                 JOptionPane.showMessageDialog(this, "Revise los datos: " + ex.getMessage(),
                         "Datos incorrectos", JOptionPane.WARNING_MESSAGE);
             }
@@ -175,7 +157,7 @@ public class VentanaMedico extends JFrame {
         resumen.setFont(new Font("Monospaced", Font.PLAIN, 13));
         resumen.setText("CERTIFICADO MÉDICO DE DEFUNCIÓN\n"
                 + "==========================================\n"
-                + "N° de certificado: " + repo.getSiguienteId() + " (por asignar)\n"
+                + "N° de certificado: " + gestor.getSiguienteIdCertificado() + " (por asignar)\n"
                 + "Fecha de emisión: " + LocalDate.now().format(formato) + "\n"
                 + "Médico responsable: " + medico.getNombres() + " " + medico.getApellidos() + "\n"
                 + "CMP: " + medico.getColegiatura() + "\n"
@@ -194,12 +176,7 @@ public class VentanaMedico extends JFrame {
                 "Emitir certificado");
         if (respuesta == 0) {
             try {
-                if (repo.existePorDni(fallecido.getDni())) {
-                    throw new IllegalArgumentException("Ya existe un certificado para este DNI.");
-                }
-                CertificadoMedico certificado = new CertificadoMedico(repo.generarId(),
-                        LocalDate.now(), causa, medico, fallecido);
-                repo.agregar(certificado);
+                CertificadoMedico certificado = gestor.emitirCertificado(medico, fallecido, causa);
                 JOptionPane.showMessageDialog(this, "Certificado emitido correctamente. N° "
                         + certificado.getIdCertificado(), "Registro completado",
                         JOptionPane.INFORMATION_MESSAGE);
@@ -241,9 +218,8 @@ public class VentanaMedico extends JFrame {
                 + "\nHora: " + f.getHoraDeceso();
     }
 
-    // Una única pantalla contiene el listado y la búsqueda por DNI.
     private void consultarCertificados() {
-        ArrayList<CertificadoMedico> lista = repo.listarPorMedico(medico);
+        ArrayList<CertificadoMedico> lista = gestor.listarCertificados(medico);
         String[] columnas = {"N°", "DNI", "Fallecido", "Fecha de fallecimiento", "Causa"};
         DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
             @Override
@@ -319,6 +295,28 @@ public class VentanaMedico extends JFrame {
                 JOptionPane.PLAIN_MESSAGE);
     }
 
+    private void buscarPorDni() {
+        String dni = JOptionPane.showInputDialog(this, "DNI del fallecido (8 dígitos):",
+                "Buscar certificado por DNI", JOptionPane.QUESTION_MESSAGE);
+        if (dni == null) {
+            return;
+        }
+        try {
+            CertificadoMedico c = gestor.buscarCertificadoPorDni(dni);
+            if (c == null) {
+                JOptionPane.showMessageDialog(this, "No existe un certificado para el DNI " + dni.trim() + ".",
+                        "Sin resultados", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+            JTextArea texto = new JTextArea(detalle(c), 13, 42);
+            texto.setEditable(false);
+            JOptionPane.showMessageDialog(this, new JScrollPane(texto),
+                    "Detalle del certificado", JOptionPane.INFORMATION_MESSAGE);
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Datos incorrectos", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
     private void mostrarPerfil() {
         JPanel perfil = new JPanel(new BorderLayout(12, 14));
         perfil.setBorder(BorderFactory.createEmptyBorder(16, 18, 16, 18));
@@ -332,7 +330,7 @@ public class VentanaMedico extends JFrame {
         datoPerfil(campos, "Apellidos", medico.getApellidos());
         datoPerfil(campos, "Colegiatura (CMP)", medico.getColegiatura());
         datoPerfil(campos, "Especialidad", medico.getEspecialidad());
-        datoPerfil(campos, "Certificados emitidos", String.valueOf(repo.listarPorMedico(medico).size()));
+        datoPerfil(campos, "Certificados emitidos", String.valueOf(gestor.listarCertificados(medico).size()));
         perfil.add(campos, BorderLayout.CENTER);
         perfil.setPreferredSize(new Dimension(520, 290));
         JOptionPane.showMessageDialog(this, perfil, "Mi perfil médico", JOptionPane.PLAIN_MESSAGE);
