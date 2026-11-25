@@ -87,4 +87,3 @@ public class GestorDefuncion {
         return certificados.listarPorMedico(medico);
     }
 }
-
