@@ -8,14 +8,15 @@ import sistemagestordefuncion.modelo.CertificadoRepositorio;
 import sistemagestordefuncion.modelo.Fallecido;
 import sistemagestordefuncion.modelo.Medico;
 import sistemagestordefuncion.modelo.Usuario;
+import sistemagestordefuncion.modelo.UsuarioRepositorio;
 
 public class GestorDefuncion {
 
-    private final ArrayList<Usuario> usuarios;
+    private final UsuarioRepositorio usuarioRepo;
     private final CertificadoRepositorio certificados;
 
     public GestorDefuncion() {
-        usuarios = new ArrayList<>();
+        usuarioRepo = new UsuarioRepositorio();
         certificados = new CertificadoRepositorio();
     }
 
@@ -26,30 +27,30 @@ public class GestorDefuncion {
         Medico medico = new Medico(dni, nombres, apellidos, colegiatura, especialidad);
         Usuario nuevo = new Usuario(correo, clave, medico);
 
-        for (Usuario u : usuarios) {
-            if (u.getCorreoElectronico().equalsIgnoreCase(nuevo.getCorreoElectronico())) {
-                throw new IllegalArgumentException("El correo ya está registrado.");
-            }
-            if (u.getMedico().getDni().equals(medico.getDni())) {
-                throw new IllegalArgumentException("El DNI ya está registrado.");
-            }
-            if (u.getMedico().getColegiatura().equals(medico.getColegiatura())) {
-                throw new IllegalArgumentException("La colegiatura ya está registrada.");
-            }
+        if (usuarioRepo.existeCorreo(nuevo.getCorreoElectronico())) {
+            throw new IllegalArgumentException("El correo ya está registrado.");
         }
-        usuarios.add(nuevo);
+        if (usuarioRepo.existeDniMedico(medico.getDni())) {
+            throw new IllegalArgumentException("El DNI ya está registrado.");
+        }
+        if (usuarioRepo.existeColegiatura(medico.getColegiatura())) {
+            throw new IllegalArgumentException("La colegiatura ya está registrada.");
+        }
+
+        if (!usuarioRepo.registrar(nuevo)) {
+            throw new IllegalArgumentException("Error al guardar el usuario en la base de datos.");
+        }
     }
 
     public Usuario autenticar(String correo, String clave) {
-        for (Usuario u : usuarios) {
-            if (u.getCorreoElectronico().equalsIgnoreCase(correo.trim()) && u.getPassword().equals(clave)) {
-                return u;
-            }
+        if (correo == null || clave == null) {
+            return null;
         }
-        return null;
+        return usuarioRepo.iniciarSesion(correo.trim(), clave);
     }
 
     // ---------- Certificados ----------
+
     public Fallecido crearFallecido(String dni, String nombres, String apellidos,
             LocalDate nacimiento, LocalDate fallecimiento, LocalTime hora) {
         Fallecido fallecido = new Fallecido(dni, nombres, apellidos, nacimiento, fallecimiento, hora);
@@ -68,7 +69,10 @@ public class GestorDefuncion {
         }
         CertificadoMedico certificado = new CertificadoMedico(
                 certificados.getSiguienteId(), LocalDate.now(), causa, medico, fallecido);
-        certificados.agregar(certificado);
+        
+        if (!certificados.agregar(certificado)) {
+            throw new IllegalArgumentException("Error al guardar el certificado en la base de datos.");
+        }
         return certificado;
     }
 

@@ -563,9 +563,17 @@ public class VentanaMedico extends JFrame {
             contador.setForeground(negro);
         };
         filtro.getDocument().addDocumentListener(new DocumentListener() {
-            public void insertUpdate(DocumentEvent e) { actualizar.run(); }
-            public void removeUpdate(DocumentEvent e) { actualizar.run(); }
-            public void changedUpdate(DocumentEvent e) { actualizar.run(); }
+            public void insertUpdate(DocumentEvent e) {
+                actualizar.run();
+            }
+
+            public void removeUpdate(DocumentEvent e) {
+                actualizar.run();
+            }
+
+            public void changedUpdate(DocumentEvent e) {
+                actualizar.run();
+            }
         });
         actualizar.run();
         JPanel encabezado = new JPanel(new BorderLayout(10, 8));
@@ -761,7 +769,9 @@ public class VentanaMedico extends JFrame {
     private void exportarTxt(CertificadoMedico certificado) {
         JFileChooser selector = new JFileChooser();
         selector.setSelectedFile(new java.io.File("certificado_" + certificado.getIdCertificado() + ".txt"));
-        if (selector.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;
+        if (selector.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
         try (java.io.PrintWriter archivo = new java.io.PrintWriter(selector.getSelectedFile(), "UTF-8")) {
             archivo.println(detalle(certificado));
             JOptionPane.showMessageDialog(this, "Archivo TXT guardado correctamente.");
@@ -777,7 +787,9 @@ public class VentanaMedico extends JFrame {
         for (CertificadoMedico c : lista) {
             String sitio = c.getFallecido().getSitioOcurrencia();
             for (int i = 0; i < lugares.length; i++) {
-                if (lugares[i].equals(sitio)) cantidades[i]++;
+                if (lugares[i].equals(sitio)) {
+                    cantidades[i]++;
+                }
             }
         }
         JPanel grafico = new JPanel() {
@@ -788,7 +800,11 @@ public class VentanaMedico extends JFrame {
                 g.setColor(azulOscuro);
                 g.drawString("CERTIFICADOS POR SITIO DE OCURRENCIA", 24, 30);
                 int maximo = 1;
-                for (int n : cantidades) if (n > maximo) maximo = n;
+                for (int n : cantidades) {
+                    if (n > maximo) {
+                        maximo = n;
+                    }
+                }
                 for (int i = 0; i < lugares.length; i++) {
                     int y = 60 + i * 58;
                     g.setColor(azulOscuro);

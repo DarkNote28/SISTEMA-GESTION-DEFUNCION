@@ -12,19 +12,6 @@ public class VentanaRegistro extends javax.swing.JFrame {
         this.gestor = gestor;
 
         initComponents();
-        getContentPane().setBackground(new java.awt.Color(238, 249, 254));
-        for (java.awt.Component componente : getContentPane().getComponents()) {
-            if (componente instanceof javax.swing.JLabel) {
-                componente.setForeground(new java.awt.Color(23, 61, 82));
-            }
-            if (componente instanceof javax.swing.JButton) {
-                javax.swing.JButton boton = (javax.swing.JButton) componente;
-                boton.setBackground(new java.awt.Color(190, 235, 250));
-                boton.setForeground(new java.awt.Color(23, 61, 82));
-                boton.setFocusPainted(false);
-            }
-        }
-
 
         agregarPlaceholder(textDNI, "8 digitos");
         agregarPlaceholder(txtColegiatura, "6 digitos");
@@ -95,7 +82,6 @@ public class VentanaRegistro extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     private void registrarMedico() {
         try {
-            // Registrar los datos del médico.
             gestor.registrar(
                             txtCorreoElectronico.getText(),
                             new String(passRegistrar.getPassword()),
@@ -106,7 +92,7 @@ public class VentanaRegistro extends javax.swing.JFrame {
                             cmbEspecialidad.getSelectedItem().toString()
                     );
 
-            // Mostrar mensaje de registro exitoso.
+            
             javax.swing.JOptionPane.showMessageDialog(
                     this,
                     "Usuario registrado correctamente.",
@@ -114,11 +100,8 @@ public class VentanaRegistro extends javax.swing.JFrame {
                     javax.swing.JOptionPane.INFORMATION_MESSAGE
             );
 
-            // Permanecer en esta ventana.
-            // El usuario decide cuándo volver al menú.
         } catch (IllegalArgumentException ex) {
 
-            // Mostrar aviso si los datos no son válidos.
             javax.swing.JOptionPane.showMessageDialog(
                     this,
                     ex.getMessage(),
@@ -129,7 +112,7 @@ public class VentanaRegistro extends javax.swing.JFrame {
     }
 
     private void passRegistrarActionPerformed(java.awt.event.ActionEvent evt) {
-        // TODO add your handling code here:
+   
     }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
