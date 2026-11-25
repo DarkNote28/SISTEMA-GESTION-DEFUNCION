@@ -9,6 +9,19 @@ public class VentanaLogin extends javax.swing.JFrame {
     public VentanaLogin(GestorDefuncion gestor) {
         this.gestor = gestor;
         initComponents();
+        getContentPane().setBackground(new java.awt.Color(238, 249, 254));
+        for (java.awt.Component componente : getContentPane().getComponents()) {
+            if (componente instanceof javax.swing.JLabel) {
+                componente.setForeground(new java.awt.Color(23, 61, 82));
+            }
+            if (componente instanceof javax.swing.JButton) {
+                javax.swing.JButton boton = (javax.swing.JButton) componente;
+                boton.setBackground(new java.awt.Color(190, 235, 250));
+                boton.setForeground(new java.awt.Color(23, 61, 82));
+                boton.setFocusPainted(false);
+            }
+        }
+
         setLocationRelativeTo(null);
     }
 

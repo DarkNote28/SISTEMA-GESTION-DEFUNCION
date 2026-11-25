@@ -82,7 +82,6 @@ public class VentanaRegistro extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     private void registrarMedico() {
         try {
-            // Registrar los datos del médico.
             gestor.registrar(
                             txtCorreoElectronico.getText(),
                             new String(passRegistrar.getPassword()),
@@ -93,7 +92,7 @@ public class VentanaRegistro extends javax.swing.JFrame {
                             cmbEspecialidad.getSelectedItem().toString()
                     );
 
-            // Mostrar mensaje de registro exitoso.
+            
             javax.swing.JOptionPane.showMessageDialog(
                     this,
                     "Usuario registrado correctamente.",
@@ -101,11 +100,8 @@ public class VentanaRegistro extends javax.swing.JFrame {
                     javax.swing.JOptionPane.INFORMATION_MESSAGE
             );
 
-            // Permanecer en esta ventana.
-            // El usuario decide cuándo volver al menú.
         } catch (IllegalArgumentException ex) {
 
-            // Mostrar aviso si los datos no son válidos.
             javax.swing.JOptionPane.showMessageDialog(
                     this,
                     ex.getMessage(),
@@ -116,7 +112,7 @@ public class VentanaRegistro extends javax.swing.JFrame {
     }
 
     private void passRegistrarActionPerformed(java.awt.event.ActionEvent evt) {
-        // TODO add your handling code here:
+   
     }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
