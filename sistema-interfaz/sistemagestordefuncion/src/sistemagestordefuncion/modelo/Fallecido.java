@@ -30,8 +30,13 @@ public class Fallecido extends Persona {
     }
 
     public void setFechaNacimiento(LocalDate fechaNacimiento) {
-        if (fechaNacimiento == null || fechaNacimiento.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("Ingrese una fecha de nacimiento válida (no futura).");
+        if (fechaNacimiento == null|| fechaNacimiento.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException( "Ingrese una fecha de nacimiento válida.");
+        }
+
+        if (fechaFallecimiento != null
+                && fechaNacimiento.isAfter(fechaFallecimiento)) {
+            throw new IllegalArgumentException("El nacimiento no puede ser posterior al fallecimiento.");
         }
         this.fechaNacimiento = fechaNacimiento;
     }
@@ -41,11 +46,11 @@ public class Fallecido extends Persona {
     }
 
     public void setFechaFallecimiento(LocalDate fechaFallecimiento) {
-        if (fechaFallecimiento == null || fechaFallecimiento.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("Ingrese una fecha de fallecimiento válida (no futura).");
+        if (fechaFallecimiento == null|| fechaFallecimiento.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Ingrese una fecha de fallecimiento válida.");
         }
         if (fechaNacimiento != null && fechaFallecimiento.isBefore(fechaNacimiento)) {
-            throw new IllegalArgumentException("La fecha de fallecimiento no puede ser anterior al nacimiento.");
+            throw new IllegalArgumentException("El fallecimiento no puede ser anterior al nacimiento.");
         }
         this.fechaFallecimiento = fechaFallecimiento;
     }
@@ -58,11 +63,17 @@ public class Fallecido extends Persona {
         if (horaDeceso == null) {
             throw new IllegalArgumentException("Ingrese la hora del deceso.");
         }
+        if (fechaFallecimiento != null
+                && fechaFallecimiento.equals(LocalDate.now())
+                && horaDeceso.isAfter(LocalTime.now())) {
+            throw new IllegalArgumentException("La hora del deceso no puede ser futura.");
+        }
         this.horaDeceso = horaDeceso;
     }
 
     public int getEdadFallecimiento() {
-        return Period.between(fechaNacimiento, fechaFallecimiento).getYears();
+        return Period.between(
+                fechaNacimiento, fechaFallecimiento).getYears();
     }
 
     public String getSexo() {
@@ -70,7 +81,11 @@ public class Fallecido extends Persona {
     }
 
     public void setSexo(String sexo) {
-        this.sexo = validarTexto(sexo, "sexo");
+
+        if (sexo == null || (!sexo.equals("Masculino")&& !sexo.equals("Femenino"))) {
+            throw new IllegalArgumentException("Seleccione un sexo válido.");
+        }
+        this.sexo = sexo;
     }
 
     public String getNacionalidad() {
@@ -78,7 +93,12 @@ public class Fallecido extends Persona {
     }
 
     public void setNacionalidad(String nacionalidad) {
-        this.nacionalidad = validarTexto(nacionalidad, "nacionalidad");
+
+        if (nacionalidad == null || (!nacionalidad.equals("Peruana")
+                && !nacionalidad.equals("Extranjera"))) {
+            throw new IllegalArgumentException("Seleccione una nacionalidad válida.");
+        }
+        this.nacionalidad = nacionalidad;
     }
 
     public String getDepartamento() {
@@ -110,7 +130,16 @@ public class Fallecido extends Persona {
     }
 
     public void setSitioOcurrencia(String sitioOcurrencia) {
-        this.sitioOcurrencia = validarTexto(sitioOcurrencia, "sitio de ocurrencia");
+
+        if (sitioOcurrencia == null
+                || (!sitioOcurrencia.equals("Hospital")
+                && !sitioOcurrencia.equals("Centro de salud")
+                && !sitioOcurrencia.equals("Domicilio")
+                && !sitioOcurrencia.equals("Vía pública")
+                && !sitioOcurrencia.equals("Otro"))) {
+            throw new IllegalArgumentException("Seleccione un sitio de ocurrencia válido.");
+        }
+        this.sitioOcurrencia = sitioOcurrencia;
     }
 
     public String getDireccion() {
@@ -118,12 +147,25 @@ public class Fallecido extends Persona {
     }
 
     public void setDireccion(String direccion) {
-        this.direccion = direccion == null ? "" : direccion.trim();
+
+        if (direccion == null) {
+            this.direccion = "";
+        } else {
+            this.direccion = direccion.trim();
+        }
     }
 
     private String validarTexto(String valor, String campo) {
-        if (valor == null || valor.trim().isEmpty() || valor.equals("Seleccione")) {
-            throw new IllegalArgumentException("Complete el campo: " + campo + ".");
+
+        if (valor == null || valor.trim().isEmpty()
+                || valor.trim().equalsIgnoreCase("Seleccione")) {
+            throw new IllegalArgumentException(
+                    "Complete el campo: " + campo + ".");
+        }
+        if (!valor.trim().matches(
+                "[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ ]+")) {
+            throw new IllegalArgumentException(
+                    "El campo " + campo + " solo permite letras.");
         }
         return valor.trim();
     }
