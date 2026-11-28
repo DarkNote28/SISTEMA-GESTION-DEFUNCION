@@ -4,20 +4,20 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import sistemagestordefuncion.modelo.CertificadoMedico;
-import sistemagestordefuncion.modelo.CertificadoRepositorio;
+import sistemagestordefuncion.modelo.CertificadoMedicoDAO;
 import sistemagestordefuncion.modelo.Fallecido;
 import sistemagestordefuncion.modelo.Medico;
 import sistemagestordefuncion.modelo.Usuario;
-import sistemagestordefuncion.modelo.UsuarioRepositorio;
+import sistemagestordefuncion.modelo.UsuarioDAO;
 
 public class GestorDefuncion {
 
-    private final UsuarioRepositorio usuarioRepo;
-    private final CertificadoRepositorio certificados;
+    private final UsuarioDAO usuarioRepo;
+    private final CertificadoMedicoDAO certificados;
 
     public GestorDefuncion() {
-        usuarioRepo = new UsuarioRepositorio();
-        certificados = new CertificadoRepositorio();
+        usuarioRepo = new UsuarioDAO();
+        certificados = new CertificadoMedicoDAO();
     }
 
     // ---------- Usuarios ----------

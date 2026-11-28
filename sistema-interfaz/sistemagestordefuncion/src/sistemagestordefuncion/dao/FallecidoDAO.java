@@ -6,9 +6,9 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Time;
 
-public class FallecidoRepositorio {
+public class FallecidoDAO {
 
-    private final PersonaRepositorio personaRepo = new PersonaRepositorio();
+    private final PersonaDAO personaRepo = new PersonaDAO();
 
     public boolean registrar(Fallecido f, Connection con) throws SQLException {
         if (!personaRepo.existe(f.getDni(), con)) {
