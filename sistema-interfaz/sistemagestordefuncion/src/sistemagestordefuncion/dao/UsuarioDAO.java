@@ -5,16 +5,16 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class UsuarioRepositorio {
+public class UsuarioDAO {
 
-    private final MedicoRepositorio medicoRepo = new MedicoRepositorio();
+    private final MedicoDAO medicoRepo = new MedicoDAO();
 
     public boolean registrar(Usuario usuario) {
         String sql = "INSERT INTO Usuario (correo_electronico, password, dni_medico) VALUES (?, ?, ?)";
         Connection con = null;
 
         try {
-            con = Conexion.conectar();
+            con = ConexionDB.conectar();
             con.setAutoCommit(false);
 
             Medico medico = usuario.getMedico();
@@ -52,7 +52,7 @@ public class UsuarioRepositorio {
                    + "INNER JOIN Persona p ON m.dni_medico = p.dni "
                    + "WHERE u.correo_electronico = ? AND u.password = ?";
 
-        try (Connection con = Conexion.conectar();
+        try (Connection con = ConexionDB.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, correo);
@@ -93,7 +93,7 @@ public class UsuarioRepositorio {
     }
 
     private boolean verificarExistencia(String sql, String parametro) {
-        try (Connection con = Conexion.conectar();
+        try (Connection con = ConexionDB.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, parametro);
             try (ResultSet rs = ps.executeQuery()) {

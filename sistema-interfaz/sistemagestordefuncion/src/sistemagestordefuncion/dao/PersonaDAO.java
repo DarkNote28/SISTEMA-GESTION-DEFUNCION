@@ -5,7 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class PersonaRepositorio {
+public class PersonaDAO {
 
     public boolean registrar(Persona persona, Connection con) throws SQLException {
         String sql = "INSERT INTO Persona (dni, nombres, apellidos) VALUES (?, ?, ?)";

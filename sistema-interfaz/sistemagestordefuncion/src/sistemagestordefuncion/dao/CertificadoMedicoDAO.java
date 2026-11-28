@@ -8,9 +8,9 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
-public class CertificadoRepositorio {
+public class CertificadoMedicoDAO {
 
-    private final FallecidoRepositorio fallecidoRepo = new FallecidoRepositorio();
+    private final FallecidoDAO fallecidoRepo = new FallecidoDAO();
 
     public boolean agregar(CertificadoMedico cert) {
         String sql = "INSERT INTO CertificadoMedico (fecha_emision, causa_muerte, dni_medico, dni_fallecido) "
@@ -18,7 +18,7 @@ public class CertificadoRepositorio {
         Connection con = null;
 
         try {
-            con = Conexion.conectar();
+            con = ConexionDB.conectar();
             con.setAutoCommit(false);
 
             Fallecido fallecido = cert.getFallecido();
@@ -50,7 +50,7 @@ public class CertificadoRepositorio {
 
     public boolean existePorDni(String dniFallecido) {
         String sql = "SELECT 1 FROM CertificadoMedico WHERE dni_fallecido = ?";
-        try (Connection con = Conexion.conectar();
+        try (Connection con = ConexionDB.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, dniFallecido);
             try (ResultSet rs = ps.executeQuery()) {
@@ -64,7 +64,7 @@ public class CertificadoRepositorio {
 
     public int getSiguienteId() {
         String sql = "SELECT IFNULL(MAX(id_certificado), 0) + 1 AS siguiente FROM CertificadoMedico";
-        try (Connection con = Conexion.conectar();
+        try (Connection con = ConexionDB.conectar();
              PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             if (rs.next()) {
@@ -91,7 +91,7 @@ public class CertificadoRepositorio {
                    + "INNER JOIN Persona pf ON f.dni_fallecido = pf.dni "
                    + "WHERE c.dni_fallecido = ?";
 
-        try (Connection con = Conexion.conectar();
+        try (Connection con = ConexionDB.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, dniFallecido);
@@ -133,7 +133,7 @@ public class CertificadoRepositorio {
                    + "INNER JOIN Persona pf ON f.dni_fallecido = pf.dni "
                    + "WHERE c.dni_medico = ?";
 
-        try (Connection con = Conexion.conectar();
+        try (Connection con = ConexionDB.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, medico.getDni());

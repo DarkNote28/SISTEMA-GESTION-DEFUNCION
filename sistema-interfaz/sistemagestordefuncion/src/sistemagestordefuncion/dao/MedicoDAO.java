@@ -4,9 +4,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
-public class MedicoRepositorio {
+public class MedicoDAO {
 
-    private final PersonaRepositorio personaRepo = new PersonaRepositorio();
+    private final PersonaDAO personaRepo = new PersonaDAO();
 
     // Método para usar dentro de una transacción (ej. al crear Usuario)
     public boolean registrar(Medico medico, Connection con) throws SQLException {
@@ -25,7 +25,7 @@ public class MedicoRepositorio {
 
     // Método independiente
     public boolean registrar(Medico medico) {
-        try (Connection con = Conexion.conectar()) {
+        try (Connection con = ConexionDB.conectar()) {
             con.setAutoCommit(false);
             registrar(medico, con);
             con.commit();
