@@ -1,4 +1,4 @@
-package sistemagestordefuncion.modelo;
+package sistemagestordefuncion.dao;
 
 import java.sql.Connection;
 import java.sql.Date;
@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import sistemagestordefuncion.modelo.*;
 
 public class CertificadoMedicoDAO {
 

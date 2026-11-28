@@ -1,49 +1,31 @@
-package sistemagestordefuncion.modelo;
+package sistemagestordefuncion.dao;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.sql.Statement;
+import java.util.Properties;
+
 public class ConexionDB {
 
-    private static final String URL
-            = "jdbc:mysql://localhost:3306/SistemaDefuncion";
-     private static final String URL_SERVIDOR =
-            "jdbc:mysql://localhost:3306/?useSSL=false&serverTimezone=UTC";
-    private static final String USER = "root";
-    private static final String PASSWORD = "3885181";
-
     public static Connection conectar() {
-        try {
+        Properties props = new Properties();
+        try (InputStream is = ConexionDB.class.getResourceAsStream("/config.properties")) {
+            if (is == null) {
+                System.out.println("Error: No se encontró config.properties en src");
+                return null;
+            }
+            props.load(is);
             Class.forName("com.mysql.cj.jdbc.Driver");
-            return DriverManager.getConnection(URL, USER, PASSWORD);
-        } catch (ClassNotFoundException | SQLException e) {
+            return DriverManager.getConnection(
+                    props.getProperty("db.url"),
+                    props.getProperty("db.user"),
+                    props.getProperty("db.password")
+            );
+        } catch (IOException | ClassNotFoundException | SQLException e) {
             System.out.println("Error de conexión: " + e.getMessage());
             return null;
-        }
-    }
-
-    public static boolean inicializarBaseDatos() {
-        String crearBD =
-                "CREATE DATABASE IF NOT EXISTS universidad";
-
-        String crearTabla =
-                "CREATE TABLE IF NOT EXISTS universidad.estudiantes ("
-                + "codigo  VARCHAR(20)  PRIMARY KEY, "
-                + "nombre  VARCHAR(100) NOT NULL, "
-                + "carrera VARCHAR(60)  NOT NULL)";
-
-        try (Connection cn =
-                     DriverManager.getConnection(URL_SERVIDOR, USER, PASSWORD);
-             Statement st = cn.createStatement()) {
-
-            st.executeUpdate(crearBD);
-            st.executeUpdate(crearTabla);
-            return true;
-
-        } catch (SQLException e) {
-            System.out.println("Error al crear BD/tabla: " + e.getMessage());
-            return false;
         }
     }
 }

@@ -1,10 +1,11 @@
-package sistemagestordefuncion.modelo;
+package sistemagestordefuncion.dao;
 
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Time;
+import sistemagestordefuncion.modelo.*;
 
 public class FallecidoDAO {
 

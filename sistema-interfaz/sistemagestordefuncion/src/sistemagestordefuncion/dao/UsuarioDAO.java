@@ -1,9 +1,10 @@
-package sistemagestordefuncion.modelo;
+package sistemagestordefuncion.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import sistemagestordefuncion.modelo.*;
 
 public class UsuarioDAO {
 
@@ -54,7 +55,7 @@ public class UsuarioDAO {
 
         try (Connection con = ConexionDB.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
-
+            if (con == null) return null;
             ps.setString(1, correo);
             ps.setString(2, password);
 
