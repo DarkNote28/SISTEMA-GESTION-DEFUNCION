@@ -1,8 +1,9 @@
-package sistemagestordefuncion.modelo;
+package sistemagestordefuncion.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import sistemagestordefuncion.modelo.*;
 
 public class MedicoDAO {
 

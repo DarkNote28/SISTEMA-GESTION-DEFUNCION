@@ -3,12 +3,13 @@ package sistemagestordefuncion.controlador;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import sistemagestordefuncion.dao.CertificadoMedicoDAO;
+import sistemagestordefuncion.dao.UsuarioDAO;
 import sistemagestordefuncion.modelo.CertificadoMedico;
-import sistemagestordefuncion.modelo.CertificadoMedicoDAO;
 import sistemagestordefuncion.modelo.Fallecido;
 import sistemagestordefuncion.modelo.Medico;
 import sistemagestordefuncion.modelo.Usuario;
-import sistemagestordefuncion.modelo.UsuarioDAO;
+
 
 public class GestorDefuncion {
 
